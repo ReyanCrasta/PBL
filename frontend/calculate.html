@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriPredict - Nutrition Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                Nutri<span>Predict</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+
+            <a href="index.html" class="nav-button">
+                Back to Home
+            </a>
+
+        </nav>
+    </header>
+
+    <section class="analyze" id="analyze">
+
+        <h2>Calculate Your Nutrition</h2>
+
+        <p>Enter the food items you have eaten.</p>
+
+        <div class="food-form">
+
+            <div id="food-list">
+
+                <div class="food-row">
+
+                    <input type="text"
+    class="food-name"
+    list="food-suggestions"
+    placeholder="Enter food name (e.g. Idli)"
+    autocomplete="off"
+>
+
+                    <input
+                        type="number"
+                        class="food-quantity"
+                        placeholder="Quantity (grams)"
+                        min="1"
+                    >
+
+                </div>
+
+            </div>
+            <datalist id="food-suggestions"></datalist>
+
+            <button type="button"
+                    class="add-button"
+                    onclick="addFood()">
+                + Add Another Food
+            </button>
+
+            <button type="button"
+                    class="calculate-button"
+                    onclick="calculateNutrition()">
+                Calculate Nutrients
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+
+    </section>
+
+    <footer id="about">
+
+        <h3>NutriPredict</h3>
+
+        <p>Understand your food. Explore your nutrition.</p>
+
+        <p class="disclaimer">
+            Educational nutrition information only.
+            Not a medical diagnosis.
+        </p>
+
+        <p>© 2026 NutriPredict</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPredict</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f7f4;
+            margin: 0;
+            color: #263b32;
+        }
+
+        header {
+            background: #176b50;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 35px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0002;
+        }
+
+        h2 {
+            color: #176b50;
+        }
+
+        .food-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        select, input {
+            padding: 12px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        button {
+            background: #176b50;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #10523d;
+        }
+
+        .remove {
+            background: #bd4545;
+        }
+
+        .submit {
+            width: 100%;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        footer {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>NutriPredict</h1>
+    <p>Understand the nutrients in your daily meals</p>
+</header>
+
+<div class="container">
+    <h2>Enter Your Food Details</h2>
+
+    <form action="/calculate" method="POST" id="foodForm">
+
+        <div id="foodItems">
+
+            <div class="food-row">
+                <select name="food_name" required>
+                    <option value="">Select food</option>
+                    {% for food in foods %}
+                    <option value="{{ food }}">{{ food }}</option>
+                    {% endfor %}
+                </select>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    placeholder="Quantity (grams)"
+                    min="1"
+                    step="any"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <button type="button" onclick="addFood()">
+            + Add Another Food
+        </button>
+
+        <button type="submit" class="submit">
+            Calculate Nutrients
+        </button>
+
+    </form>
+</div>
+
+<footer>
+    NutriPredict | Educational Nutrition Information
+    <p>This project does not provide medical diagnosis.</p>
+</footer>
+
+<script>
+    function addFood() {
+        const container = document.getElementById("foodItems");
+
+        const firstRow = container.querySelector(".food-row");
+        const newRow = firstRow.cloneNode(true);
+
+        newRow.querySelector("select").value = "";
+        newRow.querySelector("input").value = "";
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove";
+        removeButton.textContent = "Remove";
+
+        removeButton.onclick = function () {
+            newRow.remove();
+        };
+
+        newRow.appendChild(removeButton);
+        container.appendChild(newRow);
+    }
+</script>
+
+</body>
+</html>

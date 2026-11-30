@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPredict - Daily Nutrition Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+           <div class="logo">
+    <a href="index.html">
+        <img src="logo.png" alt="NutriPredict Logo">
+    </a>
+</div>
+           
+
+            
+           <a href="index.html" class="back-home-btn">← Back to Home</a> 
+        </nav>
+    </header>
+
+    <main class="daily-guide">
+        <section class="guide-heading">
+            <h1>Daily Nutrition Guide</h1>
+            <p>
+                Explore important nutrients and discover which foods
+                contain them.
+            </p>
+        </section>
+
+        
+
+<section class="nutrient-selector">
+    <h2>Explore Nutrients</h2>
+    <p>Select a nutrient to explore its food sources.</p>
+
+    <div class="nutrient-buttons">
+    <button type="button" onclick="showNutrient('carbohydrates')">Carbohydrates</button>
+
+    <button type="button" onclick="showNutrient('protein')">Protein</button>
+
+    <button type="button" onclick="showNutrient('fats')">Healthy Fats</button>
+
+    <button type="button" onclick="showNutrient('vitamins')">Vitamins</button>
+
+    <button type="button" onclick="showNutrient('minerals')">Minerals</button>
+
+    <button type="button" onclick="showNutrient('fibre')">Dietary Fibre</button>
+</div>
+</section>
+
+<section id="nutrient-info" class="nutrient-info">
+    <h2>Choose a Nutrient</h2>
+    <p>Click any nutrient button above to see its food sources.</p>
+</section>
+
+<section class="guide-note">
+    <h2>Remember</h2>
+    <p>
+        Many foods contain multiple nutrients.
+        A balanced diet includes a variety of foods.
+    </p>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
